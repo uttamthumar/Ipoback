@@ -1,0 +1,26 @@
+CREATE DATABASE IF NOT EXISTS ipo_app;
+USE ipo_app;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS ipos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  company_name VARCHAR(255) NOT NULL,
+  blocks JSON,
+  price_min VARCHAR(50),
+  price_max VARCHAR(50),
+  lot_size INT,
+  exchange VARCHAR(50),
+  description TEXT,
+  open_date DATE,
+  close_date DATE,
+  status ENUM('upcoming','open','closed') DEFAULT 'upcoming',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
